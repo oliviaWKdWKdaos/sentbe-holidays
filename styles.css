@@ -105,6 +105,80 @@ main {
 .badge-limited { background: var(--limited-bg); color: var(--limited); }
 .badge-none { background: var(--none-bg); color: var(--none); }
 
+.gate {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  z-index: 100;
+  padding: 20px;
+}
+
+body.authed .gate { display: none; }
+
+.gate-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+}
+
+.gate-form h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.gate-form p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.gate-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  margin-bottom: 12px;
+}
+
+.gate-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+.gate-form button {
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gate-form button:hover { background: #1d4ed8; }
+
+.gate-error {
+  color: var(--none);
+  font-size: 13px;
+  margin: 12px 0 0 !important;
+  min-height: 1em;
+}
+
 .disclaimer {
   background: #fffbeb;
   border: 1px solid #fde68a;

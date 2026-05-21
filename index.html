@@ -3,10 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
 <title>Sentbe — Global Holiday Calendar</title>
 <link rel="stylesheet" href="styles.css" />
+<style>
+  body:not(.authed) header,
+  body:not(.authed) main,
+  body:not(.authed) footer { display: none; }
+</style>
 </head>
 <body>
+<div class="gate" id="gate">
+  <form class="gate-form" id="gate-form">
+    <h1>Sentbe Holiday Calendar</h1>
+    <p>This page is restricted. Please enter the access password.</p>
+    <input type="password" id="gate-input" placeholder="Password" autocomplete="off" autofocus required />
+    <button type="submit">Enter</button>
+    <p class="gate-error" id="gate-error"></p>
+  </form>
+</div>
 <header>
   <div class="container header-inner">
     <h1>Sentbe Global Holiday Calendar</h1>

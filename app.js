@@ -1,6 +1,15 @@
 // Sentbe Holiday Calendar — frontend only, two data sources merged at runtime.
 const SHEET_ID = "1XJ4O_N506Y5lzbdWDWcIMtbmzaTDAPicSuxsVizFMAE";
 
+// SHA-256 hash of the shared access password. Plaintext is never in the source.
+// This is a soft gate — sufficient to keep out casual visitors, not a real cryptographic barrier.
+const PASSWORD_HASH = "e940a24b9e85c7a400ff6e7b470f54ab4ac79f49ad3d6b22d801227bc2489be0";
+
+async function sha256Hex(s) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
 // Country roster from Sentbe's sheet.
 //   code = Nager.Date API code (null = sheet-only)
 //   iso  = ISO 3166-1 alpha-2, used for flag emoji rendering
@@ -409,4 +418,31 @@ async function init() {
   await reload();
 }
 
-init();
+async function bootstrap() {
+  // Check if previously authed in this session
+  if (sessionStorage.getItem("sentbe-auth") === "ok") {
+    document.body.classList.add("authed");
+    init();
+    return;
+  }
+
+  const form = document.getElementById("gate-form");
+  const input = document.getElementById("gate-input");
+  const error = document.getElementById("gate-error");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.textContent = "";
+    const hash = await sha256Hex(input.value.trim());
+    if (hash === PASSWORD_HASH) {
+      sessionStorage.setItem("sentbe-auth", "ok");
+      document.body.classList.add("authed");
+      init();
+    } else {
+      error.textContent = "Incorrect password.";
+      input.select();
+    }
+  });
+}
+
+bootstrap();
