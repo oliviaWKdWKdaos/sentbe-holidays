@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sentbe — Global Holiday Calendar</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <h1>Sentbe Global Holiday Calendar</h1>
+    <p class="subtitle">Public holidays and remittance processing status by country</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="controls">
+    <div class="control">
+      <label for="year">Year</label>
+      <select id="year"></select>
+    </div>
+    <div class="control">
+      <label for="country">Country</label>
+      <select id="country"><option value="">All countries</option></select>
+    </div>
+    <div class="control">
+      <label for="month">Month</label>
+      <select id="month">
+        <option value="">All months</option>
+        <option value="0">January</option><option value="1">February</option>
+        <option value="2">March</option><option value="3">April</option>
+        <option value="4">May</option><option value="5">June</option>
+        <option value="6">July</option><option value="7">August</option>
+        <option value="8">September</option><option value="9">October</option>
+        <option value="10">November</option><option value="11">December</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="legend">
+    <span class="badge badge-normal">Normal processing</span>
+    <span class="badge badge-limited">Limited / conditional</span>
+    <span class="badge badge-none">No processing</span>
+  </section>
+
+  <section id="calendar-wrap"></section>
+
+  <section class="disclaimer">
+    <p>*All non real time transactions are "No processing" on receiving country holiday.</p>
+    <p>*All USD (Swift) transactions are affected by receiving country holiday and US holiday as well.</p>
+  </section>
+
+  <section id="results"></section>
+
+  <div id="status-msg" class="status-msg">Loading...</div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Holiday data combines <a href="https://date.nager.at/" target="_blank" rel="noopener">Nager.Date</a> (auto-updated) with Sentbe's internal calendar for additional markets.</p>
+    <p>Processing rules reflect Sentbe's standard practice and may change without notice. For specific transactions please confirm with your account manager.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
